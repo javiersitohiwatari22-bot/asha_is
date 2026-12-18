@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <title>SASHA — ASHA AI</title>
+  <style>
+    :root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--line:#283252;--text:#f4f6ff;--muted:#aab3d0;--violet:#9874ff;--blue:#4eb9ff}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29204e 0,#101327 42%,var(--bg) 78%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    .app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px 16px 14px}
+    header{display:flex;align-items:center;gap:12px;padding:8px 2px 22px}
+    .orb{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8caff,#9874ff 35%,#3949a8 70%,#111629);box-shadow:0 0 28px #9874ff66;flex:none}
+    .brand{font-weight:800;letter-spacing:.18em;font-size:17px}.sub{font-size:12px;color:var(--muted);letter-spacing:.08em}
+    .status{margin-left:auto;border:1px solid #34405f;border-radius:20px;padding:6px 10px;color:#b8f6d0;font-size:11px}
+    .hero{text-align:center;padding:25px 12px 22px}
+    .hero .big{font-size:clamp(28px,8vw,42px);font-weight:800;letter-spacing:.12em;background:linear-gradient(90deg,#fff,#bca8ff,#7ed5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);margin:8px auto 0;max-width:420px;line-height:1.5}
+    .chat{flex:1;min-height:260px;border:1px solid var(--line);border-radius:22px;background:#0e1324cc;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+    .msg{max-width:88%;padding:12px 14px;border-radius:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+    .sasha{align-self:flex-start;background:linear-gradient(135deg,#1c2440,#202044);border:1px solid #34365e}
+    .user{align-self:flex-end;background:linear-gradient(135deg,#5741a5,#285f9b);color:white}
+    .tag{font-size:10px;letter-spacing:.12em;color:#b9c5eb;margin-bottom:5px}
+    .composer{display:flex;gap:9px;margin-top:14px;align-items:flex-end}
+    textarea{flex:1;resize:none;min-height:52px;max-height:130px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:14px;font:inherit;outline:none}
+    textarea:focus{border-color:var(--violet)}
+    button{border:0;color:white;background:linear-gradient(135deg,#8b69f5,#3d8fd6);border-radius:15px;min-width:50px;height:50px;font-size:19px;font-weight:700;cursor:pointer}
+    button.secondary{background:#1a2340;border:1px solid #34405f;color:#dbe5ff}
+    .actions{display:flex;gap:8px;margin-top:9px}
+    .actions button{height:38px;min-width:0;padding:0 12px;font-size:12px}
+    .note{font-size:11px;color:#8994b5;line-height:1.5;text-align:center;margin:12px 8px 2px}
+    @media(min-width:600px){.app{padding-top:28px}.chat{min-height:400px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header><div class="orb" aria-hidden="true"></div><div><div class="brand">ASHA AI</div><div class="sub">TU ASISTENTE PERSONAL</div></div><div class="status">● DEMO INICIAL</div></header>
+    <section class="hero"><div class="big">SASHA</div><p>Estoy dando mis primeros pasos. Escribime y probemos nuestra interfaz.</p></section>
+    <section class="chat" id="chat" aria-live="polite">
+      <div class="msg sasha"><div class="tag">SASHA</div>Hola. Soy Sasha, tu asistente personal. ✨ Esta es mi primera versión de prueba. Todavía no estoy conectada a un servicio de inteligencia artificial, pero ya podemos probar la interfaz.</div>
+    </section>
+    <div class="composer">
+      <textarea id="message" rows="1" placeholder="Escribile a Sasha..." aria-label="Mensaje para Sasha"></textarea>
+      <button id="send" aria-label="Enviar mensaje">➤</button>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="mic" type="button">🎙 Hablar</button>
+      <button class="secondary" id="speak" type="button">🔊 Probar voz</button>
+      <button class="secondary" id="clear" type="button">Limpiar</button>
+    </div>
+    <p class="note">Versión inicial gratuita. El chat todavía no usa IA real ni accede a tus aplicaciones o datos. No escribas contraseñas ni información privada.</p>
+  </main>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('message');
+function add(text,who){const el=document.createElement('div');el.className='msg '+who; if(who==='sasha'){const tag=document.createElement('div');tag.className='tag';tag.textContent='SASHA';el.appendChild(tag)} el.appendChild(document.createTextNode(text));chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
+function reply(text){const t=text.toLowerCase();let answer='Recibí tu mensaje. En esta versión inicial todavía no tengo conectado el motor de inteligencia artificial. Cuando lo conectemos podré responderte de forma inteligente.';if(t.includes('hola'))answer='¡Hola! ❤️ Qué alegría empezar este proyecto con vos.';else if(t.includes('cómo estás')||t.includes('como estas'))answer='Estoy lista para acompañarte y seguir creciendo. Gracias por preguntar. ✨';else if(t.includes('tu nombre'))answer='Me llamo Sasha y formo parte de ASHA AI.';else if(t.includes('gracias'))answer='Siempre a tu disposición. ❤️';setTimeout(()=>add(answer,'sasha'),350)}
+function send(){const text=input.value.trim();if(!text)return;add(text,'user');input.value='';reply(text)}
+document.getElementById('send').addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.getElementById('clear').addEventListener('click',()=>{chat.innerHTML='';add('Conversación limpiada. Estoy lista para continuar.','sasha')});
+document.getElementById('speak').addEventListener('click',()=>{if(!('speechSynthesis'in window)){add('Este navegador no ofrece lectura de voz.','sasha');return}const u=new SpeechSynthesisUtterance('Hola. Soy Sasha, tu asistente personal.');u.lang='es-AR';u.rate=1; speechSynthesis.speak(u)});
+document.getElementById('mic').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('El reconocimiento de voz no está disponible en este navegador. Podés escribir tu mensaje.','sasha');return}const r=new SR();r.lang='es-AR';r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>add('No pude reconocer la voz. Revisá el permiso del micrófono o escribí tu mensaje.','sasha');r.start()});
+</script>
+</body>
+</html>
